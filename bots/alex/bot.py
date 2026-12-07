@@ -205,7 +205,6 @@ def equity(cards, board, ranges, sims=1000, budget=0.5):
 
 VALUE = {1: 0.65, 2: 0.55, 3: 0.5}
 RAISE = 0.8
-SURCHARGE = 0.1
 raised_preflop = set()
 
 
@@ -229,8 +228,7 @@ def postflop(state):
 
     if eq > RAISE and state["your_bet_this_street"] == 0:
         return raise_to(state, 3 * state["current_bet"])
-    needed = owed / (pot + owed) + SURCHARGE * owed / pot
-    if eq > needed:
+    if eq > owed / (pot + owed):
         return {"action": "call"}
     return {"action": "fold"}
 
