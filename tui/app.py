@@ -158,12 +158,13 @@ class PokerTUI(App):
     DataTable { height: 12; border: round $accent; }
     """
     BINDINGS = [("n,right", "next", "Next"), ("p,left", "prev", "Prev"),
-                ("a", "auto", "Autoplay"), ("q", "quit", "Quit")]
+                ("a", "auto", "Autoplay"), ("s", "speed", "Speed"), ("q", "quit", "Quit")]
 
     # The snapshots of the match we already played
     def __init__(self, snaps):
         super().__init__()
         self.snaps, self.i, self.auto = snaps, 0, True
+        self.speed = 1
 
     # Layout of all the widgets
     def compose(self) -> ComposeResult:
@@ -180,7 +181,7 @@ class PokerTUI(App):
         self.title = "Fullhouse Bot Arena - TUI"
         self.query_one(DataTable).add_columns("Bot", "Hands", "VPIP%", "PFR%", "Flop%", "Aggr", "Chips")
         self.refresh_view()
-        self.set_interval(1.2, self.tick)
+        self.timer = self.set_interval(1.2, self.tick)
 
     # Autoplay moves one action forward every tick
     def tick(self):
@@ -220,6 +221,14 @@ class PokerTUI(App):
     # Turn autoplay on or off
     def action_auto(self):
         self.auto = not self.auto
+
+    # Cycle autoplay speed 0.5x -> 1x -> 2x -> 4x
+    def action_speed(self):
+        speeds = [0.5, 1, 2, 4]
+        self.speed = speeds[(speeds.index(self.speed) + 1) % len(speeds)]
+        self.timer.stop()
+        self.timer = self.set_interval(1.2 / self.speed, self.tick)
+        self.notify(f"Speed {self.speed}x")
 
 
 if __name__ == "__main__":

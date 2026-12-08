@@ -1,12 +1,7 @@
 .PHONY: install demo test validate clean
 
 install:
-	@echo ">> Installing Cython<3 (eval7 build dep)"
-	pip3 install "Cython<3"
-	@echo ">> Installing eval7 with --no-build-isolation"
-	pip3 install --no-build-isolation eval7==0.1.7
-	@echo ">> Installing rest of requirements"
-	pip3 install flask numpy scipy treys scikit-learn
+	pip3 install "eval7>=0.1.11" flask numpy scipy treys scikit-learn pytest textual rich
 
 demo:
 	python3 demo.py

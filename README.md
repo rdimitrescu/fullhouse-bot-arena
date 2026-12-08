@@ -2,11 +2,13 @@
 
 Project meant for the Python elective made by Dimitrescu Robert, Lacatus Tudor Alexandru and Ciumacencu Serban: no limit texas holdem poker bots + and matchup arenta for the [Fullhouse Hackathon](https://github.com/mbatv/fullhouse-engine).
 
+![Terminal interface](docs/tui.png)
+
 Repo: https://github.com/rdimitrescu/fullhouse-bot-arena
 
 ## Technologies
 
-- Python 3.10
+- Python 3 (tested on 3.12 and 3.14)
 - eval7 (hand evaluation, Monte Carlo)
 - numpy, scipy, treys, scikit-learn (allowed in the bot sandbox)
 - Flask for the web demo
@@ -17,47 +19,33 @@ Repo: https://github.com/rdimitrescu/fullhouse-bot-arena
 
 ## How to run
 
-Needs Python 3.10, eval7 doesn't compile on newer versions.
+### Setup
 
 ```bash
-python3.10 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 make install
 ```
 
-```bash
-make test
-make validate BOT=bots/alex/bot.py
-python3 demo.py        # http://localhost:5001
-```
+### Match
 
-Match between up to 6 bots:
+Plays a match between up to 6 bots and prints each bot's final chips.
 
 ```bash
-python3 sandbox/match.py bots/alex/bot.py bots/harvey-bot/bot.py bots/serban_c_bot/bot.py \
-    bots/shark/bot.py bots/zealousear/bot.py bots/txnujk09/bot.py --hands 400 --seed 1
+python3 sandbox/match.py bots/alex bots/harvey-bot bots/serban_c_bot \
+    bots/shark bots/zealousear bots/txnujk09 --hands 400 --seed 1
 ```
 
-`--seed` gives the same cards every time, `--json` prints the result as JSON.
-
-## Terminal interface (TUI)
+### Terminal interface (TUI)
 
 Watch a match between 6 bots in the terminal, action by action: the table with every bot's cards, chips and last move, the stats of each bot and the log of the hand.
 
 ```bash
-pip install textual
-python3 tui/app.py                       # harvey-bot, alex, serban_c_bot, lucashsu007, txnujk09, zealousear
-python3 tui/app.py bots/alex bots/shark bots/aggressor bots/txnujk09 bots/zealousear bots/luv-barnwal --hands 100 --seed 1
+python3 tui/app.py bots/harvey-bot bots/alex bots/serban_c_bot \
+    bots/lucashsu007 bots/txnujk09 bots/zealousear --hands 50 --seed 1
 ```
 
-The whole match is played first (it shows `played hand x/50`), then the window opens. Tables always have 6 bots, and you pass the bot folders, not `bot.py`.
-
-| Key | Action |
-|---|---|
-| `n` / `→` | next action |
-| `p` / `←` | previous action |
-| `a` | autoplay on/off (on at the start) |
-| `q` | quit |
+The whole match is played first (it shows `played hand x/50`), then the window opens. Tables always have 6 bots.
 
 Stats on the right, updated after every hand:
 
@@ -155,7 +143,7 @@ Public bots from finalists of the Fullhouse Hackathon 2026. They are included **
 
 ## Problems
 
-- **eval7 wouldn't install:** it doesn't build on Python 3.11+. We used Python 3.10 and `make install`, which installs an older Cython first.
+- **eval7 wouldn't install:** the engine pinned eval7 0.1.7, which doesn't build on Python 3.11+. We moved to eval7 0.1.11, which installs normally on newer Python versions.
 - **External bots not working:** some crashed because files were missing, so we added them back. Some also need their folder passed, not `bot.py`. `advitrocks9` still doesn't work, it needs a package that isn't in its folder.
 - **2 second limit:** a bot that thinks too long folds, so the simulations stop after 0.5 s.
 - **Bot going all in:** Harvey kept re-raising and lost its whole stack in raise wars. Now it re-raises less on the same street and gets more careful when a call would risk most of its stack.
