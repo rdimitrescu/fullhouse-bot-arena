@@ -88,7 +88,7 @@ Plays few hands but plays them aggressively. After the flop it decides based on 
 
 `bots/serban_c_bot/` · Monte Carlo equity against random hands + pot odds.
 
-A simple, readable bot. At every decision it simulates the rest of the hand many times and plays based on how often it wins. It doesn't model opponents or use position, only its own cards, the board and the price of a call.
+At every decision it simulates the rest of the hand many times and plays based on how often it wins. It doesn't model opponents or use position, only its own cards, the board and the price of a call.
 
 - **Equity:** 500 Monte Carlo simulations with eval7. Each one deals random hands to the opponents still in the hand and finishes the board, then compares hands. A win counts 1, a tie 0.5.
 - **Preflop:** equity against one random hand. 65%+ raises to 3x the current bet, 55%+ calls if equity beats the pot odds, otherwise checks or folds.
