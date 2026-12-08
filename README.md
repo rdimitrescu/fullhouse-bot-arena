@@ -1,6 +1,6 @@
 # Fullhouse Bot Arena
 
-Project meant for the Python elective made by Dimitrescu Robert, Lacatus Tudor Alexandru and Ciumacencu Serban: no limit texas holdem poker bots + and matchup arenta for the [Fullhouse Hackathon](https://github.com/mbatv/fullhouse-engine).
+Project meant for the Python elective made by Dimitrescu Robert, Lacatus Tudor Alexandru and Ciumacencu Serban: no limit Texas Hold'em poker bots and a matchup arena for the [Fullhouse Hackathon](https://github.com/mbatv/fullhouse-engine).
 
 ![Terminal interface](docs/tui.png)
 
@@ -145,7 +145,8 @@ Public bots from finalists of the Fullhouse Hackathon 2026. They are included **
 
 - **eval7 wouldn't install:** the engine pinned eval7 0.1.7, which doesn't build on Python 3.11+. We moved to eval7 0.1.11, which installs normally on newer Python versions.
 - **External bots not working:** some crashed because files were missing, so we added them back. Some also need their folder passed, not `bot.py`. `advitrocks9` still doesn't work, it needs a package that isn't in its folder.
-- **2 second limit:** a bot that thinks too long folds, so the simulations stop after 0.5 s.
+- **2 second limit:** a bot that thinks too long folds, so Alex's simulations stop after 0.5 s. Serban's bot always runs 500 simulations, which take under 0.02 s per decision even with 5 opponents, so it didn't need a time cap.
+- **Equity against random hands:** Serban's bot deals random cards to the opponents, but a player who bets or calls usually has a better hand than that, so the equity comes out too optimistic. Instead of guessing ranges, the bot asks for high equity before betting (65% preflop, 75% to raise postflop) and only calls when equity beats the pot odds.
 - **Bot going all in:** Harvey kept re-raising and lost its whole stack in raise wars. Now it re-raises less on the same street and gets more careful when a call would risk most of its stack.
 - **All in bluffs on the river:** Harvey sometimes bluffed its whole stack on the last card. Big bluffs now count on the opponent folding less often.
 - **Learning too early:** after a few hands the reads on opponents are mostly luck, and Harvey lost to bots it hadn't seen yet. It now starts careful and trusts its reads more as the match goes on.

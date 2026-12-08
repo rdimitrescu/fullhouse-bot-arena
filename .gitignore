@@ -16,3 +16,6 @@ node_modules/
 
 # Local virtual environment
 .venv/
+
+# Upload zip made by make pack
+fullhouse-bot-arena.zip
