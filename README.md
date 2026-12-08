@@ -67,6 +67,15 @@ Plays few hands but plays them aggressively. After the flop it decides based on 
 
 ### Serban
 
+`bots/serban_c_bot/` · Monte Carlo equity against random hands + pot odds.
+
+A simple, readable bot. At every decision it simulates the rest of the hand many times and plays based on how often it wins. It doesn't model opponents or use position, only its own cards, the board and the price of a call.
+
+- **Equity:** 500 Monte Carlo simulations with eval7. Each one deals random hands to the opponents still in the hand and finishes the board, then compares hands. A win counts 1, a tie 0.5.
+- **Preflop:** equity against one random hand. 65%+ raises to 3x the current bet, 55%+ calls if equity beats the pot odds, otherwise checks or folds.
+- **Postflop:** equity against all the opponents still in the hand. 75%+ raises by 3/4 of the pot. If nobody bet, 55%+ bets 3/8 of the pot, otherwise checks. Facing a bet, it calls only if equity beats the pot odds (`to call / (pot + to call)`), otherwise folds.
+- **Safe raises:** a raise below the minimum is bumped up to the minimum, and one bigger than the stack becomes an all in.
+
 ## Built-in bots
 
 Simple bots that come with the [Fullhouse engine](https://github.com/mbatv/fullhouse-engine), used as easy opponents and for testing.
@@ -108,7 +117,8 @@ Public bots from finalists of the Fullhouse Hackathon 2026. They are included **
 
 ### Serban
 
-- Serban bot
+- Serban bot (Monte Carlo equity + pot odds)
+- another individual contribution in another LLM project (not part of this project)
 
 ## Problems
 
