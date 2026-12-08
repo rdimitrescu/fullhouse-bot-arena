@@ -155,8 +155,13 @@ Public bots from finalists of the Fullhouse Hackathon 2026. They are included **
 
 ## Problems
 
-- eval7 doesn't build on Python 3.11+ and doesn't install with a normal `pip install`. We used Python 3.10 and `make install`, which installs `Cython<3` first and then eval7 with `--no-build-isolation`.
-- Some external bots crashed on import because files were missing (`zealousear/data/`, `zealousear/src/`, `luv-barnwal/data/preflop_equity.json`). After adding them they work, except `advitrocks9`, which imports a `bot.features` package that isn't in the folder.
-- Each decision has a 2 s limit, and if the bot goes over it folds. Monte Carlo is better with more simulations, so I capped it at 1000 simulations or 0.5 s.
-- The estimated ranges aren't exact, so I tried asking for a bit more equity than the pot odds before calling. On several seeds it didn't help, so I took it out.
-- A 400-hand match is very noisy, so we compared versions on the same seeds and on more than one seed.
+- **eval7 wouldn't install:** it doesn't build on Python 3.11+. We used Python 3.10 and `make install`, which installs an older Cython first.
+- **External bots not working:** some crashed because files were missing, so we added them back. Some also need their folder passed, not `bot.py`. `advitrocks9` still doesn't work, it needs a package that isn't in its folder.
+- **2 second limit:** a bot that thinks too long folds, so the simulations stop after 0.5 s.
+- **Bot going all in:** Harvey kept re-raising and lost its whole stack in raise wars. Now it re-raises less on the same street and gets more careful when a call would risk most of its stack.
+- **All in bluffs on the river:** Harvey sometimes bluffed its whole stack on the last card. Big bluffs now count on the opponent folding less often.
+- **Learning too early:** after a few hands the reads on opponents are mostly luck, and Harvey lost to bots it hadn't seen yet. It now starts careful and trusts its reads more as the match goes on.
+- **Limited action log:** the log the bots get has no streets or blinds and keeps only the last 200 actions, so Harvey rebuilds each hand itself to know what happened when.
+- **TUI wrapping:** spaces at the edge of a line were cut off and broke the card shapes, so the cards use solid blocks in the card colour. The stats table was also cut off, so the side panel was made wider.
+- **TUI freezing:** bots take time to answer and the window froze while waiting, so the whole match is played first and then shown.
+- **Noisy results:** one match is mostly luck, so we compared versions on the same seeds and on many of them. Some ideas, like asking Alex for extra equity before calling, didn't help and were removed.
