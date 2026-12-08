@@ -4,7 +4,7 @@ Project meant for the Python elective made by Dimitrescu Robert, Lacatus Tudor a
 
 ## Our bots
 
-### Harvey
+### Robert
 
 `bots/harvey-bot/` · Plays the player, not the cards.
 
