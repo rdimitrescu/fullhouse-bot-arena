@@ -10,6 +10,7 @@ Repo: https://github.com/rdimitrescu/fullhouse-bot-arena
 - eval7 (hand evaluation, Monte Carlo)
 - numpy, scipy, treys, scikit-learn (allowed in the bot sandbox)
 - Flask for the web demo
+- Textual and Rich for the terminal interface
 - pytest
 - Docker for the sandbox
 - Make
@@ -38,6 +39,36 @@ python3 sandbox/match.py bots/alex/bot.py bots/harvey-bot/bot.py bots/serban_c_b
 ```
 
 `--seed` gives the same cards every time, `--json` prints the result as JSON.
+
+## Terminal interface (TUI)
+
+Watch a match between 6 bots in the terminal, action by action: the table with every bot's cards, chips and last move, the stats of each bot and the log of the hand.
+
+```bash
+pip install textual
+python3 tui/app.py                       # harvey-bot, alex, serban_c_bot, lucashsu007, txnujk09, zealousear
+python3 tui/app.py bots/alex bots/shark bots/aggressor bots/txnujk09 bots/zealousear bots/luv-barnwal --hands 100 --seed 1
+```
+
+The whole match is played first (it shows `played hand x/50`), then the window opens. Tables always have 6 bots, and you pass the bot folders, not `bot.py`.
+
+| Key | Action |
+|---|---|
+| `n` / `→` | next action |
+| `p` / `←` | previous action |
+| `a` | autoplay on/off (on at the start) |
+| `q` | quit |
+
+Stats on the right, updated after every hand:
+
+| Column | Meaning |
+|---|---|
+| Hands | hands the bot was dealt into |
+| VPIP% | how often it put money in preflop by choice |
+| PFR% | how often it raised preflop |
+| Flop% | how often it was still in the hand when the flop came |
+| Aggr | bets and raises divided by calls after the flop |
+| Chips | chips won or lost |
 
 ## Our bots
 
@@ -107,13 +138,15 @@ Public bots from finalists of the Fullhouse Hackathon 2026. They are included **
 - Forked the engine, set up the repo
 - Added the external bots
 - Harvey bot
+- Terminal interface (`tui/app.py`): connected Alex's match feed and stats to a Textual interface, with the table, cards, stats and hand log, stepping forward and back through every action
+- Flop% stat in `tui/stats.py`
 - README
 
 ### Alex
 
 - Alex bot
 - Fixed the external bots that were crashing (missing data files and modules)
-- Match feed and stats (`tui/engine_feed.py`, `tui/stats.py`), the backend for the graphical interface, not connected to it yet. The feed runs a match and returns the state of the table after every action, so the interface can replay it. The stats are per bot: hands played, VPIP, PFR, aggression factor and chips won/lost.
+- Match feed and stats (`tui/engine_feed.py`, `tui/stats.py`), the backend for the terminal interface. The feed runs a match and returns the state of the table after every action, so the interface can replay it. The stats are per bot: hands played, VPIP, PFR, aggression factor and chips won/lost.
 
 ### Serban
 
